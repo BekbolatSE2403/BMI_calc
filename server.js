@@ -28,7 +28,7 @@ app.post('/calculate', (req, res) => {
                 <div class="container">
                     <h3 style="color: #dc3545;">Error</h3>
                     <p>Please enter valid positive numbers for weight and height.</p>
-                    <a href="/" class="btn">Back to Calculator</a>
+                    <a href="/">Back to Calculator</a>
                 </div>
             </body>
             </html>
@@ -37,39 +37,40 @@ app.post('/calculate', (req, res) => {
     
     const bmi = (weight / (heightM * heightM)).toFixed(1);
     
-
     let category = '';
-    let colorClass = '';
+    let color = 'black';
     
     if (bmi < 18.5) {
         category = 'Underweight';
-        colorClass = 'blue';
+        color = 'blue';
     } else if (bmi < 25) {
         category = 'Normal';
-        colorClass = 'green';
+        color = 'green';
     } else if (bmi < 30) {
         category = 'Overweight';
-        colorClass = 'orange';
+        color = 'orange';
     } else {
         category = 'Obese';
-        colorClass = 'red';
+        color = 'red';
     }
     
     res.send(`
-        <!DOCTYPE html>
         <html>
         <head>
             <link rel="stylesheet" href="style.css">
         </head>
         <body>
             <div class="container">
-                <h2>Your BMI: ${bmi}</h2>
-                <p style="color: ${colorClass === 'green' ? 'green' : 'red'}">
-                    ${category}
-                </p>
-                <a href="/" class="btn">Try Again</a>
+                <h2>BMI Result</h2>
+                <div style="padding: 20px; border: 2px solid ${color}; margin: 20px 0;">
+                    <h3>BMI: ${bmi}</h3>
+                    <p><strong>Category:</strong> ${category}</p>
+                    <p>Weight: ${weight} kg</p>
+                    <p>Height: ${heightCm} cm</p>
+                </div>
+                <a href="/">Calculate Again</a>
             </div>
-        </body>
+        </body>  
         </html>
     `);
 });
